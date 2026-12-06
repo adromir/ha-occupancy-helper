@@ -1,0 +1,71 @@
+{
+  "title": "Cúntóir Áitíochta",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Cúntóir Áitíochta"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cruthaigh Cúntóir Áitíochta",
+        "description": "Comhcheangail braiteoirí gluaisne iolracha, láithreacht, nó teagmhála in aonán áitíochta aontaithe le loighic inchumraithe, coinnigh am, aonán lasc ama nasctha, agus deilbhíní stáit dinimiciúla.",
+        "data": {
+          "name": "Ainm",
+          "sensors": "Braiteoirí Monatóireachta",
+          "logic": "Loighic Meastóireachta",
+          "delay_off": "Moill Láimhe Lasmuigh den Ré",
+          "timer_entity": "Uaineadóir Nasctha nó Cúntóir Fada (roghnach)",
+          "active_icon": "Deilbhín Gafa (roghnach)",
+          "idle_icon": "Deilbhín Glan / Díomhaoin (roghnach)",
+          "device_class": "Aicme Gléas"
+        },
+        "data_description": {
+          "sensors": "Roghnaigh braiteoirí dénártha (láithreacht, tairiscint, teagmháil dorais) nó cúntóirí boolean.",
+          "delay_off": "Coinnigh an seomra marcáilte mar áit chónaithe ar feadh na tréimhse seo tar éis do gach braiteoir a bheith múchta.",
+          "timer_entity": "Cúntóir nasctha roghnach: Roghnaigh aonán 'uaineadóir.*' chun comhaireamh síos amhairc a thosú nuair a ghlanann braiteoirí (múchann an seomra nuair a chríochnaíonn an t-amadóir), nó aonán 'input_number.*' ar feadh aga moille dinimiciúil.",
+          "active_icon": "Deilbhín a thaispeántar nuair a bhíonn an seomra áitithe (m.sh., mdi:leaba nó mdi:braiteoir gluaisne).",
+          "idle_icon": "Deilbhín a thaispeántar nuair a bhíonn an seomra soiléir (m.sh., mdi:leaba-fholamh nó mdi:braiteoir gluaisne as)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Tabhair ainm le do thoil.",
+      "empty_sensors": "Roghnaigh braiteoir amháin ar a laghad."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cumraigh Cúntóir Áitíochta",
+        "description": "Coigeartaigh braiteoirí, loighic meastóireachta, coinnigh am, cúntóir lasc ama nasctha, nó deilbhíní saincheaptha.",
+        "data": {
+          "sensors": "Braiteoirí Monatóireachta",
+          "logic": "Loighic Meastóireachta",
+          "delay_off": "Moill Láimhe Lasmuigh den Ré",
+          "timer_entity": "Uaineadóir Nasctha nó Cúntóir Fada (roghnach)",
+          "active_icon": "Deilbhín Gafa (roghnach)",
+          "idle_icon": "Deilbhín Glan / Díomhaoin (roghnach)",
+          "device_class": "Aicme Gléas"
+        },
+        "data_description": {
+          "delay_off": "Coinnigh an seomra marcáilte mar áit chónaithe ar feadh na tréimhse seo tar éis do gach braiteoir a bheith múchta.",
+          "timer_entity": "Roghnaigh aonán 'uaineadóir.*' chun comhaireamh síos amhairc a thosú nuair a ghlanann braiteoirí, nó aonán 'input_number.*' ar feadh aga moille dinimiciúil."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Roghnaigh braiteoir amháin ar a laghad."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "NÓ (Áit má tá braiteoir AON gníomhach)",
+        "and": "AGUS (Gan áitiú ach amháin má tá GACH braiteoir gníomhach)"
+      }
+    }
+  }
+}

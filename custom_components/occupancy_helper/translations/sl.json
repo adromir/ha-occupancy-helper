@@ -1,0 +1,71 @@
+{
+  "title": "Pomočnik pri zaposlovanju",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Pomočnik pri zaposlovanju"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ustvari pomočnika za zasedenost",
+        "description": "Združite več senzorjev gibanja, prisotnosti ali stika v enotno entiteto zasedenosti z nastavljivo logiko, časom zadrževanja, povezano entiteto časovnika in ikonami dinamičnega stanja.",
+        "data": {
+          "name": "Ime",
+          "sensors": "Nadzorovani senzorji",
+          "logic": "Logika ocenjevanja",
+          "delay_off": "Trajanje ročnega zamika izklopa",
+          "timer_entity": "Povezan časovnik ali pomočnik za trajanje (neobvezno)",
+          "active_icon": "Ikona zasedeno (neobvezno)",
+          "idle_icon": "Počisti/ikono v mirovanju (neobvezno)",
+          "device_class": "Razred naprave"
+        },
+        "data_description": {
+          "sensors": "Izberite binarne senzorje (prisotnost, gibanje, stik z vrati) ali logične pomočnike.",
+          "delay_off": "Soba naj bo označena kot zasedena toliko časa, potem ko so vsi senzorji izklopljeni.",
+          "timer_entity": "Izbirni povezani pomočnik: izberite entiteto 'timer.*' za začetek vizualnega odštevanja, ko se senzorji sprostijo (soba se izklopi, ko se časovnik konča), ali entiteto 'input_number.*' za dinamično trajanje zakasnitve.",
+          "active_icon": "Ikona, prikazana, ko je soba zasedena (npr. mdi:postelja ali mdi:senzor gibanja).",
+          "idle_icon": "Ikona, prikazana, ko je prostor prazen (npr. mdi:bed-empty ali mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Navedite ime.",
+      "empty_sensors": "Izberite vsaj en senzor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurirajte pomočnika za zasedenost",
+        "description": "Prilagodite senzorje, logiko ocenjevanja, čas zadrževanja, povezan pomočnik za časovnik ali ikone po meri.",
+        "data": {
+          "sensors": "Nadzorovani senzorji",
+          "logic": "Logika ocenjevanja",
+          "delay_off": "Trajanje ročnega zamika izklopa",
+          "timer_entity": "Povezan časovnik ali pomočnik za trajanje (neobvezno)",
+          "active_icon": "Ikona zasedeno (neobvezno)",
+          "idle_icon": "Počisti/ikono v mirovanju (neobvezno)",
+          "device_class": "Razred naprave"
+        },
+        "data_description": {
+          "delay_off": "Soba naj bo označena kot zasedena toliko časa, potem ko so vsi senzorji izklopljeni.",
+          "timer_entity": "Izberite entiteto 'timer.*' za začetek vizualnega odštevanja, ko se senzorji počistijo, ali entiteto 'input_number.*' za dinamično trajanje zakasnitve."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Izberite vsaj en senzor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "ALI (zasedeno, če je aktiven KATERIKOLI senzor)",
+        "and": "IN (Zasedeno samo, če so aktivni VSI senzorji)"
+      }
+    }
+  }
+}

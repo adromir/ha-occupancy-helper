@@ -1,0 +1,71 @@
+{
+  "title": "Foglaltságsegítő",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Foglaltságsegítő"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hozzon létre Foglaltságsegítőt",
+        "description": "Kombináljon több mozgás-, jelenlét- vagy érintkezésérzékelőt egy egységes foglaltsági entitássá konfigurálható logikával, tartási idővel, összekapcsolt időzítő entitással és dinamikus állapotikonokkal.",
+        "data": {
+          "name": "Név",
+          "sensors": "Felügyelt érzékelők",
+          "logic": "Értékelési logika",
+          "delay_off": "Kézi késleltetési kikapcsolás időtartama",
+          "timer_entity": "Kapcsolt időzítő vagy időtartam segítő (opcionális)",
+          "active_icon": "Elfoglalt ikon (opcionális)",
+          "idle_icon": "Törlés/tétlenségi ikon (opcionális)",
+          "device_class": "Eszköz osztály"
+        },
+        "data_description": {
+          "sensors": "Válasszon bináris érzékelőket (jelenlét, mozgás, ajtóérintkező) vagy logikai segédeszközöket.",
+          "delay_off": "Tartsa a helyiséget foglaltként megjelölve ennyi ideig, miután minden érzékelő kikapcsolt.",
+          "timer_entity": "Opcionális társított segéd: Válasszon egy „timer.*” entitást a vizuális visszaszámlálás elindításához, amikor az érzékelők kiürülnek (a szoba kikapcsol, amikor az időzítő lejár), vagy egy „input_number.*” entitást a dinamikus késleltetés időtartamához.",
+          "active_icon": "Ikon akkor jelenik meg, ha a szoba foglalt (pl. mdi:ágy vagy mdi:motion-sensor).",
+          "idle_icon": "Ikon akkor jelenik meg, ha a szoba szabad (pl. mdi:ágy-üres vagy mdi:mozgásérzékelő-ki)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Kérjük, adjon meg egy nevet.",
+      "empty_sensors": "Kérjük, válasszon legalább egy érzékelőt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "A Foglaltságsegítő konfigurálása",
+        "description": "Állítsa be az érzékelőket, a kiértékelési logikát, a tartási időt, az összekapcsolt időzítő segédprogramot vagy az egyéni ikonokat.",
+        "data": {
+          "sensors": "Felügyelt érzékelők",
+          "logic": "Értékelési logika",
+          "delay_off": "Kézi késleltetési kikapcsolás időtartama",
+          "timer_entity": "Kapcsolt időzítő vagy időtartam segítő (opcionális)",
+          "active_icon": "Elfoglalt ikon (opcionális)",
+          "idle_icon": "Törlés/tétlenségi ikon (opcionális)",
+          "device_class": "Eszköz osztály"
+        },
+        "data_description": {
+          "delay_off": "Tartsa a helyiséget foglaltként megjelölve ennyi ideig, miután minden érzékelő kikapcsolt.",
+          "timer_entity": "Válasszon ki egy „timer.*” entitást a vizuális visszaszámlálás elindításához, amikor az érzékelők törlődnek, vagy egy „input_number.*” entitást a dinamikus késleltetés időtartamához."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Kérjük, válasszon legalább egy érzékelőt."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "VAGY (Felfoglalva, ha BÁRMELY érzékelő aktív)",
+        "and": "ÉS (Csak akkor foglalt, ha MINDEN érzékelő aktív)"
+      }
+    }
+  }
+}

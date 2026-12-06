@@ -1,0 +1,71 @@
+{
+  "title": "Auxiliar d'ocupació",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Auxiliar d'ocupació"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crea un auxiliar d'ocupació",
+        "description": "Combina diversos sensors de moviment, presència o contacte en una entitat d'ocupació unificada amb lògica configurable, temps de retenció, entitat de temporitzador enllaçada i icones d'estat dinàmic.",
+        "data": {
+          "name": "Nom",
+          "sensors": "Sensors monitoritzats",
+          "logic": "Lògica d'avaluació",
+          "delay_off": "Durada de l'apagada del retard manual",
+          "timer_entity": "Temporitzador enllaçat o ajuda de durada (opcional)",
+          "active_icon": "Icona d'ocupat (opcional)",
+          "idle_icon": "Icona d'esborrar/inactiva (opcional)",
+          "device_class": "Classe de dispositiu"
+        },
+        "data_description": {
+          "sensors": "Seleccioneu sensors binaris (presència, moviment, contacte de la porta) o ajudants booleans.",
+          "delay_off": "Mantingueu l'habitació marcada com a ocupada durant aquest temps després que s'hagin apagat tots els sensors.",
+          "timer_entity": "Ajudant enllaçat opcional: seleccioneu una entitat \"temporitzador.*\" per iniciar un compte enrere visual quan els sensors s'apagan (l'habitació s'apaga quan acaba el temporitzador) o una entitat \"número_entrada.*\" per a la durada del retard dinàmic.",
+          "active_icon": "Icona que es mostra quan l'habitació està ocupada (p. ex., mdi:bed o mdi:motion-sensor).",
+          "idle_icon": "La icona es mostra quan l'habitació està neta (p. ex., mdi:bed-empty o mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Si us plau, proporcioneu un nom.",
+      "empty_sensors": "Seleccioneu almenys un sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configura l'ajudant d'ocupació",
+        "description": "Ajusteu els sensors, la lògica d'avaluació, el temps de retenció, l'ajudant del temporitzador enllaçat o les icones personalitzades.",
+        "data": {
+          "sensors": "Sensors monitoritzats",
+          "logic": "Lògica d'avaluació",
+          "delay_off": "Durada de l'apagada del retard manual",
+          "timer_entity": "Temporitzador enllaçat o ajuda de durada (opcional)",
+          "active_icon": "Icona d'ocupat (opcional)",
+          "idle_icon": "Icona d'esborrar/inactiva (opcional)",
+          "device_class": "Classe de dispositiu"
+        },
+        "data_description": {
+          "delay_off": "Mantingueu l'habitació marcada com a ocupada durant aquest temps després que s'hagin apagat tots els sensors.",
+          "timer_entity": "Seleccioneu una entitat \"temporitzador.*\" per iniciar un compte enrere visual quan els sensors s'esborrin, o una entitat \"número_entrada.*\" per a la durada del retard dinàmic."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Seleccioneu almenys un sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "O (ocupat si ALGUN sensor està actiu)",
+        "and": "AND (ocupat només si TOTS els sensors estan actius)"
+      }
+    }
+  }
+}

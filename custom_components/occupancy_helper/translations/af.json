@@ -1,0 +1,71 @@
+{
+  "title": "Besettingshulp",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Besettingshulp"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skep besettingshulp",
+        "description": "Kombineer veelvuldige beweging-, teenwoordigheid- of kontaksensors in 'n verenigde besettingsentiteit met konfigureerbare logika, houtyd, gekoppelde timer-entiteit en dinamiese toestandikone.",
+        "data": {
+          "name": "Naam",
+          "sensors": "Gemonitorde sensors",
+          "logic": "Evalueringslogika",
+          "delay_off": "Handmatige vertraging af Duur",
+          "timer_entity": "Gekoppelde afteller of duurhulp (opsioneel)",
+          "active_icon": "Beset-ikoon (opsioneel)",
+          "idle_icon": "Vee / Idle-ikoon (opsioneel)",
+          "device_class": "Toestelklas"
+        },
+        "data_description": {
+          "sensors": "Kies binêre sensors (teenwoordigheid, beweging, deurkontak) of Boolese helpers.",
+          "delay_off": "Hou die kamer gemerk as beset vir hierdie tydperk nadat alle sensors afgeskakel is.",
+          "timer_entity": "Opsionele gekoppelde helper: Kies 'n 'timer.*'-entiteit om 'n visuele aftelling te begin wanneer sensors skoon is (kamer skakel af wanneer timer klaar is), of 'n 'invoernommer.*'-entiteit vir dinamiese vertragingsduur.",
+          "active_icon": "Ikoon wat gewys word wanneer die kamer beset is (bv. mdi:bed of mdi:bewegingsensor).",
+          "idle_icon": "Ikoon wat gewys word wanneer die kamer skoon is (bv. mdi:bed-leeg of mdi:bewegingsensor-af)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Verskaf asseblief 'n naam.",
+      "empty_sensors": "Kies asseblief ten minste een sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stel Occupancy Helper op",
+        "description": "Pas sensors, evalueringslogika, houtyd, gekoppelde tydhouerhelper of pasgemaakte ikone aan.",
+        "data": {
+          "sensors": "Gemonitorde sensors",
+          "logic": "Evalueringslogika",
+          "delay_off": "Handmatige vertraging af Duur",
+          "timer_entity": "Gekoppelde afteller of duurhulp (opsioneel)",
+          "active_icon": "Beset-ikoon (opsioneel)",
+          "idle_icon": "Vee / Idle-ikoon (opsioneel)",
+          "device_class": "Toestelklas"
+        },
+        "data_description": {
+          "delay_off": "Hou die kamer gemerk as beset vir hierdie tydperk nadat alle sensors afgeskakel is.",
+          "timer_entity": "Kies 'n 'timer.*'-entiteit om 'n visuele aftelling te begin wanneer sensors skoonmaak, of 'n 'invoernommer.*'-entiteit vir dinamiese vertragingsduur."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Kies asseblief ten minste een sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "OF (Beset as ENIGE sensor aktief is)",
+        "and": "EN (Slegs beset as ALLE sensors aktief is)"
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Ayudante de ocupación",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Ayudante de ocupación"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crear asistente de ocupación",
+        "description": "Combine múltiples sensores de movimiento, presencia o contacto en una entidad de ocupación unificada con lógica configurable, tiempo de espera, entidad de temporizador vinculada e íconos de estado dinámico.",
+        "data": {
+          "name": "Nombre",
+          "sensors": "Sensores monitoreados",
+          "logic": "Lógica de evaluación",
+          "delay_off": "Duración del retardo manual desactivado",
+          "timer_entity": "Temporizador vinculado o asistente de duración (opcional)",
+          "active_icon": "Icono de ocupado (opcional)",
+          "idle_icon": "Icono Borrar/Inactivo (opcional)",
+          "device_class": "Clase de dispositivo"
+        },
+        "data_description": {
+          "sensors": "Seleccione sensores binarios (presencia, movimiento, contacto de puerta) o ayudantes booleanos.",
+          "delay_off": "Mantenga la habitación marcada como ocupada durante este tiempo después de que todos los sensores se hayan apagado.",
+          "timer_entity": "Ayudante vinculado opcional: seleccione una entidad 'timer.*' para iniciar una cuenta regresiva visual cuando los sensores se borre (la habitación se apaga cuando finaliza el cronómetro), o una entidad 'input_number.*' para la duración del retraso dinámico.",
+          "active_icon": "Icono que se muestra cuando la habitación está ocupada (p. ej., mdi:bed o mdi:motion-sensor).",
+          "idle_icon": "Icono que se muestra cuando la habitación está despejada (p. ej., mdi:cama vacía o mdi:sensor de movimiento apagado)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Por favor proporcione un nombre.",
+      "empty_sensors": "Seleccione al menos un sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurar el asistente de ocupación",
+        "description": "Ajuste los sensores, la lógica de evaluación, el tiempo de espera, el temporizador auxiliar vinculado o los íconos personalizados.",
+        "data": {
+          "sensors": "Sensores monitoreados",
+          "logic": "Lógica de evaluación",
+          "delay_off": "Duración del retardo manual desactivado",
+          "timer_entity": "Temporizador vinculado o asistente de duración (opcional)",
+          "active_icon": "Icono de ocupado (opcional)",
+          "idle_icon": "Icono Borrar/Inactivo (opcional)",
+          "device_class": "Clase de dispositivo"
+        },
+        "data_description": {
+          "delay_off": "Mantenga la habitación marcada como ocupada durante este tiempo después de que todos los sensores se hayan apagado.",
+          "timer_entity": "Seleccione una entidad 'timer.*' para iniciar una cuenta regresiva visual cuando los sensores se borre, o una entidad 'input_number.*' para la duración del retraso dinámico."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Seleccione al menos un sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "O (Ocupado si CUALQUIER sensor está activo)",
+        "and": "Y (Ocupado sólo si TODOS los sensores están activos)"
+      }
+    }
+  }
+}

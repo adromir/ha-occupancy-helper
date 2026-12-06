@@ -1,0 +1,71 @@
+{
+  "title": "점유 도우미",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "점유 도우미"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "점유 도우미 만들기",
+        "description": "여러 모션, 존재 또는 접촉 센서를 구성 가능한 로직, 유지 시간, 연결된 타이머 엔터티 및 동적 상태 아이콘을 사용하여 통합 점유 엔터티로 결합합니다.",
+        "data": {
+          "name": "이름",
+          "sensors": "모니터링되는 센서",
+          "logic": "평가 논리",
+          "delay_off": "수동 지연 끄기 기간",
+          "timer_entity": "연결된 타이머 또는 기간 도우미(선택 사항)",
+          "active_icon": "점유 아이콘(선택 사항)",
+          "idle_icon": "지우기/유휴 아이콘(선택 사항)",
+          "device_class": "장치 클래스"
+        },
+        "data_description": {
+          "sensors": "바이너리 센서(존재 여부, 모션, 도어 접촉) 또는 부울 도우미를 선택합니다.",
+          "delay_off": "모든 센서가 꺼진 후에도 이 기간 동안 방을 점유 상태로 표시해 둡니다.",
+          "timer_entity": "선택적 연결된 도우미: 센서가 꺼지면(타이머가 끝나면 방이 꺼짐) 시각적 카운트다운을 시작하려면 'timer.*' 엔터티를 선택하거나 동적 지연 기간에는 'input_number.*' 엔터티를 선택합니다.",
+          "active_icon": "방이 점유되면 표시되는 아이콘(예: mdi:bed 또는 mdi:motion-sensor)",
+          "idle_icon": "방이 비어 있을 때 표시되는 아이콘(예: mdi:bed-empty 또는 mdi:motion-sensor-off)"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "이름을 입력하세요.",
+      "empty_sensors": "센서를 하나 이상 선택하세요."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "점유 도우미 구성",
+        "description": "센서, 평가 논리, 유지 시간, 연결된 타이머 도우미 또는 사용자 정의 아이콘을 조정합니다.",
+        "data": {
+          "sensors": "모니터링되는 센서",
+          "logic": "평가 논리",
+          "delay_off": "수동 지연 끄기 기간",
+          "timer_entity": "연결된 타이머 또는 기간 도우미(선택 사항)",
+          "active_icon": "점유 아이콘(선택 사항)",
+          "idle_icon": "지우기/유휴 아이콘(선택 사항)",
+          "device_class": "장치 클래스"
+        },
+        "data_description": {
+          "delay_off": "모든 센서가 꺼진 후에도 이 기간 동안 방을 점유 상태로 표시해 둡니다.",
+          "timer_entity": "센서가 지워질 때 시각적 카운트다운을 시작하려면 'timer.*' 엔터티를 선택하고, 동적 지연 기간에는 'input_number.*' 엔터티를 선택하세요."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "센서를 하나 이상 선택하세요."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "또는(아무 센서라도 활성화된 경우 점유)",
+        "and": "AND (모든 센서가 활성화된 경우에만 점유됨)"
+      }
+    }
+  }
+}

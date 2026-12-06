@@ -1,0 +1,71 @@
+{
+  "title": "Pomocník při obsazení",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Pomocník při obsazení"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vytvořit pomocníka pro obsazenost",
+        "description": "Zkombinujte více senzorů pohybu, přítomnosti nebo kontaktu do jednotné entity obsazenosti s konfigurovatelnou logikou, dobou držení, propojenou entitou časovače a ikonami dynamického stavu.",
+        "data": {
+          "name": "Jméno",
+          "sensors": "Monitorované senzory",
+          "logic": "Logika hodnocení",
+          "delay_off": "Délka manuálního zpoždění vypnutí",
+          "timer_entity": "Propojený časovač nebo pomocník pro trvání (volitelné)",
+          "active_icon": "Ikona obsazeno (volitelné)",
+          "idle_icon": "Ikona Vymazat / Nečinnost (volitelné)",
+          "device_class": "Třída zařízení"
+        },
+        "data_description": {
+          "sensors": "Vyberte binární senzory (přítomnost, pohyb, dveřní kontakt) nebo booleovské pomocníky.",
+          "delay_off": "Po vypnutí všech senzorů po tuto dobu ponechejte místnost označenou jako obsazenou.",
+          "timer_entity": "Volitelný propojený pomocník: Vyberte entitu 'timer.*' pro zahájení vizuálního odpočítávání, když se senzory uvolní (místnost se vypne, když časovač skončí), nebo entitu 'input_number.*' pro trvání dynamického zpoždění.",
+          "active_icon": "Ikona zobrazená, když je místnost obsazená (např. mdi:bed nebo mdi:motion-sensor).",
+          "idle_icon": "Ikona zobrazená, když je místnost volná (např. mdi:bed-empty nebo mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Zadejte jméno.",
+      "empty_sensors": "Vyberte prosím alespoň jeden senzor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurace pomocníka pro obsazenost",
+        "description": "Upravte senzory, logiku vyhodnocování, dobu zdržení, propojeného pomocníka časovače nebo vlastní ikony.",
+        "data": {
+          "sensors": "Monitorované senzory",
+          "logic": "Logika hodnocení",
+          "delay_off": "Délka manuálního zpoždění vypnutí",
+          "timer_entity": "Propojený časovač nebo pomocník pro trvání (volitelné)",
+          "active_icon": "Ikona obsazeno (volitelné)",
+          "idle_icon": "Ikona Vymazat / Nečinnost (volitelné)",
+          "device_class": "Třída zařízení"
+        },
+        "data_description": {
+          "delay_off": "Po vypnutí všech senzorů po tuto dobu ponechejte místnost označenou jako obsazenou.",
+          "timer_entity": "Vyberte entitu 'timer.*' pro zahájení vizuálního odpočítávání, když se senzory vyprázdní, nebo entitu 'input_number.*' pro trvání dynamického zpoždění."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Vyberte prosím alespoň jeden senzor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "NEBO (Obsazeno, pokud je aktivní JAKÝKOLI senzor)",
+        "and": "A (Obsazeno, pouze pokud jsou aktivní VŠECHNY senzory)"
+      }
+    }
+  }
+}

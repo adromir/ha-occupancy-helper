@@ -1,0 +1,71 @@
+{
+  "title": "Okupa Helpanto",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Okupa Helpanto"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Krei Okupan Helpilon",
+        "description": "Kombinu multoblajn moviĝajn, ĉeestojn aŭ kontaktajn sensilojn en unuigitan okupan enton kun agordebla logiko, teni tempon, ligitan tempigilon kaj dinamikajn ŝtatajn ikonojn.",
+        "data": {
+          "name": "Nomo",
+          "sensors": "Monitoritaj Sensiloj",
+          "logic": "Taksada Logiko",
+          "delay_off": "Manlibro Prokrasto Malŝaltita Daŭro",
+          "timer_entity": "Ligita Tempigilo aŭ Daŭrohelpilo (laŭvola)",
+          "active_icon": "Okupata ikono (laŭvola)",
+          "idle_icon": "Klara / Neaktiva piktogramo (laŭvola)",
+          "device_class": "Aparato Klaso"
+        },
+        "data_description": {
+          "sensors": "Elektu binarajn sensilojn (ĉeesto, moviĝo, porda kontakto) aŭ buleaj helpantoj.",
+          "delay_off": "Konservu la ĉambron markita kiel okupata dum ĉi tiu tempo post kiam ĉiuj sensiloj malŝaltis.",
+          "timer_entity": "Laŭvola ligita helpanto: Elektu 'tempigilon.*' enton por komenci vidan retronombradon kiam sensiloj malpleniĝas (ĉambro malŝaltas kiam tempigilo finiĝas), aŭ 'input_number.*' ento por dinamika prokrasto-daŭro.",
+          "active_icon": "Ikono montrita kiam ĉambro estas okupata (ekz., mdi:bed aŭ mdi:motion-sensor).",
+          "idle_icon": "Ikono montrita kiam ĉambro estas libera (ekz., mdi:bed-empty aŭ mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Bonvolu doni nomon.",
+      "empty_sensors": "Bonvolu elekti almenaŭ unu sensilon."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Agordi Okupan Helpilon",
+        "description": "Alĝustigu sensilojn, taksadlogikon, teni tempon, ligitan tempigilon, aŭ kutimajn ikonojn.",
+        "data": {
+          "sensors": "Monitoritaj Sensiloj",
+          "logic": "Taksada Logiko",
+          "delay_off": "Manlibro Prokrasto Malŝaltita Daŭro",
+          "timer_entity": "Ligita Tempigilo aŭ Daŭrohelpilo (laŭvola)",
+          "active_icon": "Okupata ikono (laŭvola)",
+          "idle_icon": "Klara / Neaktiva piktogramo (laŭvola)",
+          "device_class": "Aparato Klaso"
+        },
+        "data_description": {
+          "delay_off": "Konservu la ĉambron markita kiel okupata dum ĉi tiu tempo post kiam ĉiuj sensiloj malŝaltis.",
+          "timer_entity": "Elektu \"tempigilon.*\" enton por komenci vidan retronombradon kiam sensiloj malplenigas, aŭ \"input_number.*\" enton por dinamika prokrastodaŭro."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Bonvolu elekti almenaŭ unu sensilon."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "AŬ (Okupita se IUJ sentilo estas aktiva)",
+        "and": "KAJ (Okupita nur se ĈIUJ sentiloj estas aktivaj)"
+      }
+    }
+  }
+}

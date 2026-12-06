@@ -1,0 +1,71 @@
+{
+  "title": "Occupancy Helper",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Occupancy Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opprett Occupancy Helper",
+        "description": "Kombiner flere bevegelses-, tilstedeværelses- eller kontaktsensorer til en enhetlig beleggenhet med konfigurerbar logikk, holdetid, koblet tidtakerenhet og dynamiske tilstandsikoner.",
+        "data": {
+          "name": "Navn",
+          "sensors": "Overvåkede sensorer",
+          "logic": "Evalueringslogikk",
+          "delay_off": "Manuell forsinkelse av varighet",
+          "timer_entity": "Koblet timer- eller varighetshjelper (valgfritt)",
+          "active_icon": "Okkupert-ikon (valgfritt)",
+          "idle_icon": "Fjern/tomgangsikon (valgfritt)",
+          "device_class": "Enhetsklasse"
+        },
+        "data_description": {
+          "sensors": "Velg binære sensorer (tilstedeværelse, bevegelse, dørkontakt) eller boolske hjelpere.",
+          "delay_off": "Hold rommet merket som opptatt i denne varigheten etter at alle sensorer er slått av.",
+          "timer_entity": "Valgfri koblet hjelper: Velg en \"timer.*\"-enhet for å starte en visuell nedtelling når sensorer forsvinner (rommet slås av når timeren er ferdig), eller en \"input_number.*\"-enhet for dynamisk forsinkelsesvarighet.",
+          "active_icon": "Ikon vises når rommet er opptatt (f.eks. mdi:seng eller mdi:bevegelsessensor).",
+          "idle_icon": "Ikon vises når rommet er tomt (f.eks. mdi:seng-tom eller mdi:bevegelsessensor-av)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vennligst oppgi et navn.",
+      "empty_sensors": "Velg minst én sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurer Occupancy Helper",
+        "description": "Juster sensorer, evalueringslogikk, holdetid, koblet timerhjelper eller egendefinerte ikoner.",
+        "data": {
+          "sensors": "Overvåkede sensorer",
+          "logic": "Evalueringslogikk",
+          "delay_off": "Manuell forsinkelse av varighet",
+          "timer_entity": "Koblet timer- eller varighetshjelper (valgfritt)",
+          "active_icon": "Okkupert-ikon (valgfritt)",
+          "idle_icon": "Fjern/tomgangsikon (valgfritt)",
+          "device_class": "Enhetsklasse"
+        },
+        "data_description": {
+          "delay_off": "Hold rommet merket som opptatt i denne varigheten etter at alle sensorer er slått av.",
+          "timer_entity": "Velg en «timer.*»-enhet for å starte en visuell nedtelling når sensorene forsvinner, eller en «input_number.*»-enhet for dynamisk forsinkelsesvarighet."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Velg minst én sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "ELLER (Opptatt hvis NOEN sensor er aktiv)",
+        "and": "OG (Bare opptatt hvis ALLE sensorer er aktive)"
+      }
+    }
+  }
+}

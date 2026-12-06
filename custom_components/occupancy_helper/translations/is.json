@@ -1,0 +1,71 @@
+{
+  "title": "Umráðahjálpari",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Umráðahjálpari"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Búa til umráðahjálp",
+        "description": "Sameina marga hreyfi-, viðveru- eða snertiskynjara í sameinaða umráðaeiningu með stillanlegum rökfræði, biðtíma, tengdri tímamælieiningu og kraftmiklum stöðutáknum.",
+        "data": {
+          "name": "Nafn",
+          "sensors": "Vöktaðir skynjarar",
+          "logic": "Matsrökfræði",
+          "delay_off": "Handvirk seinkun slökkts",
+          "timer_entity": "Tengdur tímamælir eða tímalengdarhjálp (valfrjálst)",
+          "active_icon": "Upptekið tákn (valfrjálst)",
+          "idle_icon": "Hreinsa / aðgerðalaus tákn (valfrjálst)",
+          "device_class": "Tækjaflokkur"
+        },
+        "data_description": {
+          "sensors": "Veldu tvöfalda skynjara (nærveru, hreyfingu, hurðarsnertingu) eða boolean hjálpara.",
+          "delay_off": "Haltu herberginu merktu sem uppteknu í þennan tíma eftir að slökkt hefur verið á öllum skynjurum.",
+          "timer_entity": "Valfrjáls tengdur hjálpari: Veldu 'timer.*' einingu til að hefja sjónræna niðurtalningu þegar skynjarar hreinsa (herbergi slokknar þegar tímamælir lýkur), eða 'input_number.*' einingu fyrir kraftmikla seinkun.",
+          "active_icon": "Tákn sem sést þegar herbergi er upptekið (t.d. mdi:bed eða mdi:motion-sensor).",
+          "idle_icon": "Táknið sést þegar herbergið er laust (t.d. mdi: rúm-tómt eða mdi: hreyfiskynjari-slökkt)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vinsamlegast gefðu upp nafn.",
+      "empty_sensors": "Vinsamlegast veldu að minnsta kosti einn skynjara."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stilla Occupancy Helper",
+        "description": "Stilltu skynjara, matsrökfræði, biðtíma, tengdan tímamælahjálp eða sérsniðin tákn.",
+        "data": {
+          "sensors": "Vöktaðir skynjarar",
+          "logic": "Matsrökfræði",
+          "delay_off": "Handvirk seinkun slökkts",
+          "timer_entity": "Tengdur tímamælir eða tímalengdarhjálp (valfrjálst)",
+          "active_icon": "Upptekið tákn (valfrjálst)",
+          "idle_icon": "Hreinsa / aðgerðalaus tákn (valfrjálst)",
+          "device_class": "Tækjaflokkur"
+        },
+        "data_description": {
+          "delay_off": "Haltu herberginu merktu sem uppteknu í þennan tíma eftir að slökkt hefur verið á öllum skynjurum.",
+          "timer_entity": "Veldu 'timer.*' einingu til að hefja sjónræna niðurtalningu þegar skynjarar hreinsa, eða 'input_number.*' einingu fyrir kraftmikla seinkun."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Vinsamlegast veldu að minnsta kosti einn skynjara."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "EÐA (upptekið ef EINHVER skynjari er virkur)",
+        "and": "OG (aðeins upptekið ef ALLIR skynjarar eru virkir)"
+      }
+    }
+  }
+}

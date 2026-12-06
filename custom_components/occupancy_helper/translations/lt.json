@@ -1,0 +1,71 @@
+{
+  "title": "Užimtumo pagalbininkas",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Užimtumo pagalbininkas"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sukurkite užimtumo pagalbininką",
+        "description": "Sujunkite kelis judesio, buvimo ar kontakto jutiklius į vieningą užimtumo objektą su konfigūruojama logika, sulaikymo laiku, susietu laikmačio objektu ir dinaminės būsenos piktogramomis.",
+        "data": {
+          "name": "Vardas",
+          "sensors": "Stebimi jutikliai",
+          "logic": "Vertinimo logika",
+          "delay_off": "Rankinio delsos išjungimo trukmė",
+          "timer_entity": "Susietas laikmatis arba trukmės pagalbinė priemonė (pasirenkama)",
+          "active_icon": "Užimtos piktogramos (pasirenkama)",
+          "idle_icon": "Išvalymo / tuščiosios eigos piktograma (pasirenkama)",
+          "device_class": "Įrenginio klasė"
+        },
+        "data_description": {
+          "sensors": "Pasirinkite dvejetainius jutiklius (buvimo, judesio, durų kontakto) arba loginius pagalbininkus.",
+          "delay_off": "Visiems jutikliams išjungus kambarį laikykite pažymėtą kaip užimtą.",
+          "timer_entity": "Pasirenkamas susietas pagalbininkas: pasirinkite objektą „laikmatis.*“, kad pradėtumėte vaizdinį atgalinį skaičiavimą, kai jutikliai išsivalo (patalpa išsijungia, kai baigiasi laikmatis), arba objektą „įvesties_numeris.*“, kad nustatytumėte dinaminės delsos trukmę.",
+          "active_icon": "Piktograma rodoma, kai kambarys yra užimtas (pvz., mdi:lova arba mdi:judesio jutiklis).",
+          "idle_icon": "Piktograma rodoma, kai kambarys yra laisvas (pvz., mdi:lova-tuščia arba mdi:judesio jutiklis-išjungtas)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Pateikite vardą.",
+      "empty_sensors": "Pasirinkite bent vieną jutiklį."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sukonfigūruokite užimtumo pagalbininką",
+        "description": "Sureguliuokite jutiklius, vertinimo logiką, sulaikymo laiką, susietą laikmačio pagalbinę priemonę arba pasirinktines piktogramas.",
+        "data": {
+          "sensors": "Stebimi jutikliai",
+          "logic": "Vertinimo logika",
+          "delay_off": "Rankinio delsos išjungimo trukmė",
+          "timer_entity": "Susietas laikmatis arba trukmės pagalbinė priemonė (pasirenkama)",
+          "active_icon": "Užimtos piktogramos (pasirenkama)",
+          "idle_icon": "Išvalymo / tuščiosios eigos piktograma (pasirenkama)",
+          "device_class": "Įrenginio klasė"
+        },
+        "data_description": {
+          "delay_off": "Visiems jutikliams išjungus kambarį laikykite pažymėtą kaip užimtą.",
+          "timer_entity": "Pasirinkite objektą „laikmatis.*“, kad pradėtumėte vaizdinį atgalinį skaičiavimą, kai jutikliai išsivalys, arba objektą „įvesties_numeris.*“, kad nustatytumėte dinaminės delsos trukmę."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Pasirinkite bent vieną jutiklį."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "ARBA (užimta, jei aktyvus BET kuris jutiklis)",
+        "and": "IR (užimta tik tuo atveju, jei VISI jutikliai aktyvūs)"
+      }
+    }
+  }
+}

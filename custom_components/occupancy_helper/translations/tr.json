@@ -1,0 +1,71 @@
+{
+  "title": "Konaklama Yardımcısı",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Konaklama Yardımcısı"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Doluluk Yardımcısı Oluştur",
+        "description": "Birden fazla hareket, varlık veya temas sensörünü, yapılandırılabilir mantık, tutma süresi, bağlantılı zamanlayıcı varlığı ve dinamik durum simgeleriyle birleşik bir doluluk varlığında birleştirin.",
+        "data": {
+          "name": "İsim",
+          "sensors": "İzlenen Sensörler",
+          "logic": "Değerlendirme Mantığı",
+          "delay_off": "Manuel Kapatma Gecikmesi Süresi",
+          "timer_entity": "Bağlantılı Zamanlayıcı veya Süre Yardımcısı (isteğe bağlı)",
+          "active_icon": "Meşgul Simgesi (isteğe bağlı)",
+          "idle_icon": "Temizle / Boşta Simgesi (isteğe bağlı)",
+          "device_class": "Cihaz Sınıfı"
+        },
+        "data_description": {
+          "sensors": "İkili sensörleri (varlık, hareket, kapı kontağı) veya boole yardımcılarını seçin.",
+          "delay_off": "Tüm sensörler kapatıldıktan sonra bu süre boyunca odayı dolu olarak işaretli tutun.",
+          "timer_entity": "İsteğe bağlı bağlantılı yardımcı: Sensörler temizlendiğinde görsel bir geri sayım başlatmak için bir 'timer.*' varlığı seçin (zamanlayıcı bittiğinde oda kapanır) veya dinamik gecikme süresi için bir 'input_number.*' varlığı seçin.",
+          "active_icon": "Oda dolu olduğunda gösterilen simge (ör. mdi:bed veya mdi:motion-sensor).",
+          "idle_icon": "Oda boş olduğunda gösterilen simge (ör. mdi:yatak-boş veya mdi:hareket sensörü-kapalı)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Lütfen bir ad girin.",
+      "empty_sensors": "Lütfen en az bir sensör seçin."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Doluluk Yardımcısını Yapılandırma",
+        "description": "Sensörleri, değerlendirme mantığını, bekletme süresini, bağlantılı zamanlayıcı yardımcısını veya özel simgeleri ayarlayın.",
+        "data": {
+          "sensors": "İzlenen Sensörler",
+          "logic": "Değerlendirme Mantığı",
+          "delay_off": "Manuel Kapatma Gecikmesi Süresi",
+          "timer_entity": "Bağlantılı Zamanlayıcı veya Süre Yardımcısı (isteğe bağlı)",
+          "active_icon": "Meşgul Simgesi (isteğe bağlı)",
+          "idle_icon": "Temizle / Boşta Simgesi (isteğe bağlı)",
+          "device_class": "Cihaz Sınıfı"
+        },
+        "data_description": {
+          "delay_off": "Tüm sensörler kapatıldıktan sonra bu süre boyunca odayı dolu olarak işaretli tutun.",
+          "timer_entity": "Sensörler temizlendiğinde görsel bir geri sayım başlatmak için bir 'timer.*' varlığı veya dinamik gecikme süresi için bir 'input_number.*' varlığı seçin."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Lütfen en az bir sensör seçin."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "VEYA (HERHANGİ BİR sensör aktifse meşguldür)",
+        "and": "VE (Yalnızca TÜM sensörler etkinse kullanılır)"
+      }
+    }
+  }
+}

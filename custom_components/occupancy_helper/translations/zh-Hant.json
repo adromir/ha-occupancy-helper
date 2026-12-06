@@ -1,0 +1,71 @@
+{
+  "title": "入住助手",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "入住助手"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "建立佔用助手",
+        "description": "將多個運動、存在或接觸感測器組合成一個統一的佔用實體，具有可設定的邏輯、保持時間、連結的計時器實體和動態狀態圖示。",
+        "data": {
+          "name": "名稱",
+          "sensors": "監控感測器",
+          "logic": "評價邏輯",
+          "delay_off": "手動延遲關閉持續時間",
+          "timer_entity": "連結計時器或持續時間助手（可選）",
+          "active_icon": "被佔領圖標（可選）",
+          "idle_icon": "清除/空閒圖示（可選）",
+          "device_class": "設備類別"
+        },
+        "data_description": {
+          "sensors": "選擇二進位感測器（存在、運動、門接觸）或布林助手。",
+          "delay_off": "所有感測器關閉後，在此期間將房間標記為已佔用。",
+          "timer_entity": "可選的連結助手：選擇「timer.*」實體以在感測器清除時啟動視覺倒數計時（計時器結束時房間關閉），或選擇「input_number.*」實體以動態延遲持續時間。",
+          "active_icon": "房間被佔用時顯示的圖示（例如，mdi：床或 mdi：運動感應器）。",
+          "idle_icon": "房間乾淨時顯示的圖示（例如，mdi：床空或 mdi：運動感應器關閉）。"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "請提供姓名。",
+      "empty_sensors": "请至少选择一个传感器。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "配置佔用助手",
+        "description": "調整感測器、評估邏輯、保持時間、連結的計時器助手或自訂圖示。",
+        "data": {
+          "sensors": "監控感測器",
+          "logic": "評價邏輯",
+          "delay_off": "手動延遲關閉持續時間",
+          "timer_entity": "連結計時器或持續時間助手（可選）",
+          "active_icon": "被佔領圖標（可選）",
+          "idle_icon": "清除/空閒圖示（可選）",
+          "device_class": "設備類別"
+        },
+        "data_description": {
+          "delay_off": "所有感測器關閉後，在此期間將房間標記為已佔用。",
+          "timer_entity": "選擇「timer.*」實體以在感測器清除時開始可視倒數計時，或選擇「input_number.*」實體以動態延遲持續時間。"
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "请至少选择一个传感器。"
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "OR（如果任何感測器處於活動狀態則被佔用）",
+        "and": "AND（僅當所有感測器均處於活動狀態時才被佔用）"
+      }
+    }
+  }
+}

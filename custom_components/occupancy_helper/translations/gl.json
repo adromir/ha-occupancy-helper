@@ -1,0 +1,71 @@
+{
+  "title": "Auxiliar de ocupación",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Auxiliar de ocupación"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crear axudante de ocupación",
+        "description": "Combina varios sensores de movemento, presenza ou contacto nunha entidade de ocupación unificada con lóxica configurable, tempo de espera, entidade de temporizador vinculada e iconas de estado dinámico.",
+        "data": {
+          "name": "Nome",
+          "sensors": "Sensores monitorizados",
+          "logic": "Lóxica de avaliación",
+          "delay_off": "Duración de apagado do retardo manual",
+          "timer_entity": "Temporizador vinculado ou axudante de duración (opcional)",
+          "active_icon": "Icona de ocupado (opcional)",
+          "idle_icon": "Icona Borrar/Inactivo (opcional)",
+          "device_class": "Clase de dispositivo"
+        },
+        "data_description": {
+          "sensors": "Seleccione sensores binarios (presenza, movemento, contacto coa porta) ou axudantes booleanos.",
+          "delay_off": "Mantén a sala marcada como ocupada durante este período despois de que se apaguen todos os sensores.",
+          "timer_entity": "Asistente vinculado opcional: selecciona unha entidade \"temporizador.*\" para iniciar unha conta atrás visual cando se borren os sensores (a sala apágase cando remata o temporizador) ou unha entidade \"número_entrada.*\" para a duración do atraso dinámico.",
+          "active_icon": "A icona móstrase cando o cuarto está ocupado (por exemplo, mdi:bed ou mdi:motion-sensor).",
+          "idle_icon": "A icona móstrase cando a habitación está limpa (por exemplo, mdi:bed-empty ou mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Introduce un nome.",
+      "empty_sensors": "Selecciona polo menos un sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurar o asistente de ocupación",
+        "description": "Axusta os sensores, a lóxica de avaliación, o tempo de espera, o auxiliar de temporizador vinculado ou as iconas personalizadas.",
+        "data": {
+          "sensors": "Sensores monitorizados",
+          "logic": "Lóxica de avaliación",
+          "delay_off": "Duración de apagado do retardo manual",
+          "timer_entity": "Temporizador vinculado ou axudante de duración (opcional)",
+          "active_icon": "Icona de ocupado (opcional)",
+          "idle_icon": "Icona Borrar/Inactivo (opcional)",
+          "device_class": "Clase de dispositivo"
+        },
+        "data_description": {
+          "delay_off": "Mantén a sala marcada como ocupada durante este período despois de que se apaguen todos os sensores.",
+          "timer_entity": "Selecciona unha entidade \"temporizador.*\" para iniciar unha conta atrás visual cando se borren os sensores, ou unha entidade \"número_entrada.*\" para a duración do atraso dinámico."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Selecciona polo menos un sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "OU (Ocupado se ALGÚN sensor está activo)",
+        "and": "AND (ocupado só se TODOS os sensores están activos)"
+      }
+    }
+  }
+}

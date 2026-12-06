@@ -1,0 +1,71 @@
+{
+  "title": "入住助手",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "入住助手"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "创建占用助手",
+        "description": "将多个运动、存在或接触传感器组合成一个统一的占用实体，具有可配置的逻辑、保持时间、链接的计时器实体和动态状态图标。",
+        "data": {
+          "name": "名称",
+          "sensors": "监控传感器",
+          "logic": "评价逻辑",
+          "delay_off": "手动延迟关闭持续时间",
+          "timer_entity": "链接计时器或持续时间助手（可选）",
+          "active_icon": "被占领图标（可选）",
+          "idle_icon": "清除/空闲图标（可选）",
+          "device_class": "设备类别"
+        },
+        "data_description": {
+          "sensors": "选择二进制传感器（存在、运动、门接触）或布尔助手。",
+          "delay_off": "所有传感器关闭后，在此期间将房间标记为已占用。",
+          "timer_entity": "可选的链接助手：选择“timer.*”实体以在传感器清除时启动视觉倒计时（计时器结束时房间关闭），或选择“input_number.*”实体以实现动态延迟持续时间。",
+          "active_icon": "房间被占用时显示的图标（例如，mdi：床或 mdi：运动传感器）。",
+          "idle_icon": "房间干净时显示的图标（例如，mdi：床空或 mdi：运动传感器关闭）。"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "请提供姓名。",
+      "empty_sensors": "请至少选择一个传感器。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "配置占用助手",
+        "description": "调整传感器、评估逻辑、保持时间、链接的计时器助手或自定义图标。",
+        "data": {
+          "sensors": "监控传感器",
+          "logic": "评价逻辑",
+          "delay_off": "手动延迟关闭持续时间",
+          "timer_entity": "链接计时器或持续时间助手（可选）",
+          "active_icon": "被占领图标（可选）",
+          "idle_icon": "清除/空闲图标（可选）",
+          "device_class": "设备类别"
+        },
+        "data_description": {
+          "delay_off": "所有传感器关闭后，在此期间将房间标记为已占用。",
+          "timer_entity": "选择“timer.*”实体以在传感器清除时开始可视倒计时，或选择“input_number.*”实体以动态延迟持续时间。"
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "请至少选择一个传感器。"
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "OR（如果任何传感器处于活动状态则被占用）",
+        "and": "AND（仅当所有传感器均处于活动状态时才被占用）"
+      }
+    }
+  }
+}

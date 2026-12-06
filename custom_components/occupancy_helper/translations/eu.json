@@ -1,0 +1,71 @@
+{
+  "title": "Okupazio Laguntzailea",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Okupazio Laguntzailea"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sortu Okupazio Laguntzailea",
+        "description": "Konbinatu hainbat mugimendu-, presentzia- edo kontaktu-sentsore okupazio-entitate bateratu batean, logika konfiguragarriarekin, atxikipen-denborarekin, estekatutako tenporizadore-entitatearekin eta egoera dinamikoko ikonoekin.",
+        "data": {
+          "name": "Izena",
+          "sensors": "Kontrolatutako sentsoreak",
+          "logic": "Ebaluazio Logika",
+          "delay_off": "Eskuzko atzerapena itzaltzeko iraupena",
+          "timer_entity": "Lotutako tenporizadorea edo iraupenaren laguntzailea (aukerakoa)",
+          "active_icon": "Okupatutako ikonoa (aukerakoa)",
+          "idle_icon": "Garbitu / Inaktibo ikonoa (aukerakoa)",
+          "device_class": "Gailu Klasea"
+        },
+        "data_description": {
+          "sensors": "Hautatu sentsore bitarrak (presentzia, mugimendua, ate-kontaktua) edo laguntzaile boolearrak.",
+          "delay_off": "Mantendu gela okupatuta bezala markatuta iraupen honetan sentsore guztiak itzali ondoren.",
+          "timer_entity": "Aukerako estekatutako laguntzailea: hautatu 'tenporizadorea.*' entitate bat sentsoreak garbitzen direnean atzerako kontaketa bisuala hasteko (tenporizadorea amaitzen denean gela itzaltzen da), edo 'sarrera_zenbakia.*' entitate bat atzerapen dinamikoaren iraupenerako.",
+          "active_icon": "Gela okupatuta dagoenean agertzen den ikonoa (adibidez, mdi:bed edo mdi:motion-sensor).",
+          "idle_icon": "Ikonoa gela garbi dagoenean agertzen da (adibidez, mdi:bed-empty edo mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Mesedez, eman izena.",
+      "empty_sensors": "Hautatu gutxienez sentsore bat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfiguratu Okupazio Laguntzailea",
+        "description": "Doitu sentsoreak, ebaluazio-logika, eusteko denbora, estekatutako tenporizadorearen laguntzailea edo ikono pertsonalizatuak.",
+        "data": {
+          "sensors": "Kontrolatutako sentsoreak",
+          "logic": "Ebaluazio Logika",
+          "delay_off": "Eskuzko atzerapena itzaltzeko iraupena",
+          "timer_entity": "Lotutako tenporizadorea edo iraupenaren laguntzailea (aukerakoa)",
+          "active_icon": "Okupatutako ikonoa (aukerakoa)",
+          "idle_icon": "Garbitu / Inaktibo ikonoa (aukerakoa)",
+          "device_class": "Gailu Klasea"
+        },
+        "data_description": {
+          "delay_off": "Mantendu gela okupatuta bezala markatuta iraupen honetan sentsore guztiak itzali ondoren.",
+          "timer_entity": "Hautatu 'tenporizadorea.*' entitate bat sentsoreak garbitzean atzerako kontaketa bisuala hasteko, edo 'sarrera_zenbakia.*' entitate bat atzerapen dinamikoaren iraupenerako."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Hautatu gutxienez sentsore bat."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "EDO (okupatuta dago edozein sentsore aktibo badago)",
+        "and": "ETA (sentsore GUZTIAK aktibatuta badaude bakarrik okupatuta)"
+      }
+    }
+  }
+}

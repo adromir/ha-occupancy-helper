@@ -1,0 +1,71 @@
+{
+  "title": "Asumisapulainen",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Asumisapulainen"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Luo asuntoavustaja",
+        "description": "Yhdistä useita liike-, läsnäolo- tai kosketusantureita yhtenäiseksi läsnäolokokonaisuudeksi, jossa on konfiguroitava logiikka, pitoaika, linkitetty ajastinkokonaisuus ja dynaamiset tilakuvakkeet.",
+        "data": {
+          "name": "Nimi",
+          "sensors": "Valvotut anturit",
+          "logic": "Arviointilogiikka",
+          "delay_off": "Manuaalisen viiveen kesto",
+          "timer_entity": "Linkitetty ajastin tai keston apuohjelma (valinnainen)",
+          "active_icon": "Varattu-kuvake (valinnainen)",
+          "idle_icon": "Tyhjennä / tyhjäkäyntikuvake (valinnainen)",
+          "device_class": "Laiteluokka"
+        },
+        "data_description": {
+          "sensors": "Valitse binäärianturit (läsnäolo, liike, ovikosketin) tai loogisia apulaitteita.",
+          "delay_off": "Pidä huone merkittynä miehitetyksi tämän ajan sen jälkeen, kun kaikki anturit on sammutettu.",
+          "timer_entity": "Valinnainen linkitetty apuohjelma: Valitse ajastin.*-entiteetti aloittaaksesi visuaalisen laskurin, kun anturit tyhjenevät (huone sammuu, kun ajastin päättyy), tai 'input_number.*'-entiteetti dynaamisen viiveen kestoa varten.",
+          "active_icon": "Kuvake, joka näkyy, kun huone on varattu (esim. mdi:sänky tai mdi:liiketunnistin).",
+          "idle_icon": "Kuvake, joka näkyy, kun huone on tyhjä (esim. mdi:sänky-tyhjä tai mdi:liiketunnistin-pois)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Anna nimi.",
+      "empty_sensors": "Valitse vähintään yksi anturi."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Määritä läsnäoloavustaja",
+        "description": "Säädä antureita, arviointilogiikkaa, pitoaikaa, linkitettyä ajastinapuohjelmaa tai mukautettuja kuvakkeita.",
+        "data": {
+          "sensors": "Valvotut anturit",
+          "logic": "Arviointilogiikka",
+          "delay_off": "Manuaalisen viiveen kesto",
+          "timer_entity": "Linkitetty ajastin tai keston apuohjelma (valinnainen)",
+          "active_icon": "Varattu-kuvake (valinnainen)",
+          "idle_icon": "Tyhjennä / tyhjäkäyntikuvake (valinnainen)",
+          "device_class": "Laiteluokka"
+        },
+        "data_description": {
+          "delay_off": "Pidä huone merkittynä miehitetyksi tämän ajan sen jälkeen, kun kaikki anturit on sammutettu.",
+          "timer_entity": "Valitse 'ajastin.*'-entiteetti aloittaaksesi visuaalisen laskurin, kun anturit tyhjennetään, tai 'input_number.*'-entiteetti dynaamisen viiveen kestoa varten."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Valitse vähintään yksi anturi."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "TAI (varattu, jos MIKKI anturi on aktiivinen)",
+        "and": "JA (varattu vain, jos KAIKKI anturit ovat aktiivisia)"
+      }
+    }
+  }
+}

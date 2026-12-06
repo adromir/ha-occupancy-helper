@@ -1,0 +1,71 @@
+{
+  "title": "Aide à l'occupation",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Aide à l'occupation"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Créer une aide à l'occupation",
+        "description": "Combinez plusieurs capteurs de mouvement, de présence ou de contact dans une entité d'occupation unifiée avec une logique configurable, un temps de maintien, une entité de minuterie liée et des icônes d'état dynamiques.",
+        "data": {
+          "name": "Nom",
+          "sensors": "Capteurs surveillés",
+          "logic": "Logique d'évaluation",
+          "delay_off": "Durée d'arrêt différé manuel",
+          "timer_entity": "Minuterie liée ou assistant de durée (facultatif)",
+          "active_icon": "Icône occupé (facultatif)",
+          "idle_icon": "Icône Effacer / Inactif (facultatif)",
+          "device_class": "Classe d'appareil"
+        },
+        "data_description": {
+          "sensors": "Sélectionnez des capteurs binaires (présence, mouvement, contact de porte) ou des assistants booléens.",
+          "delay_off": "Gardez la pièce marquée comme occupée pendant cette durée après que tous les capteurs soient éteints.",
+          "timer_entity": "Assistant lié facultatif : sélectionnez une entité « timer.* » pour démarrer un compte à rebours visuel lorsque les capteurs se désactivent (la pièce s'éteint à la fin de la minuterie), ou une entité « input_number.* » pour la durée du délai dynamique.",
+          "active_icon": "Icône affichée lorsque la pièce est occupée (par exemple, mdi:bed ou mdi:motion-sensor).",
+          "idle_icon": "Icône affichée lorsque la pièce est libre (par exemple, mdi:bed-empty ou mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Veuillez fournir un nom.",
+      "empty_sensors": "Veuillez sélectionner au moins un capteur."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurer l'assistant d'occupation",
+        "description": "Ajustez les capteurs, la logique d'évaluation, le temps de maintien, l'assistant de minuterie lié ou les icônes personnalisées.",
+        "data": {
+          "sensors": "Capteurs surveillés",
+          "logic": "Logique d'évaluation",
+          "delay_off": "Durée d'arrêt différé manuel",
+          "timer_entity": "Minuterie liée ou assistant de durée (facultatif)",
+          "active_icon": "Icône occupé (facultatif)",
+          "idle_icon": "Icône Effacer / Inactif (facultatif)",
+          "device_class": "Classe d'appareil"
+        },
+        "data_description": {
+          "delay_off": "Gardez la pièce marquée comme occupée pendant cette durée après que tous les capteurs soient éteints.",
+          "timer_entity": "Sélectionnez une entité « timer.* » pour démarrer un compte à rebours visuel lorsque les capteurs s'effacent, ou une entité « input_number.* » pour la durée du retard dynamique."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Veuillez sélectionner au moins un capteur."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "OU (Occupé si N'IMPORTE QUEL capteur est actif)",
+        "and": "ET (Occupé uniquement si TOUS les capteurs sont actifs)"
+      }
+    }
+  }
+}

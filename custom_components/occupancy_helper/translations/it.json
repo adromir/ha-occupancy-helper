@@ -1,0 +1,71 @@
+{
+  "title": "Aiutante per l'occupazione",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Aiutante per l'occupazione"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crea un assistente per l'occupazione",
+        "description": "Combina più sensori di movimento, presenza o contatto in un'entità di occupazione unificata con logica configurabile, tempo di attesa, entità timer collegata e icone di stato dinamico.",
+        "data": {
+          "name": "Nome",
+          "sensors": "Sensori monitorati",
+          "logic": "Logica della valutazione",
+          "delay_off": "Durata ritardo spegnimento manuale",
+          "timer_entity": "Timer collegato o Helper durata (facoltativo)",
+          "active_icon": "Icona Occupato (opzionale)",
+          "idle_icon": "Icona Cancella/Inattivo (opzionale)",
+          "device_class": "Classe del dispositivo"
+        },
+        "data_description": {
+          "sensors": "Seleziona sensori binari (presenza, movimento, contatto porta) o aiutanti booleani.",
+          "delay_off": "Mantieni la stanza contrassegnata come occupata per questo periodo dopo che tutti i sensori si sono spenti.",
+          "timer_entity": "Assistente collegato facoltativo: seleziona un'entità \"timer.*\" per avviare un conto alla rovescia visivo quando i sensori si disattivano (la stanza si spegne allo scadere del timer) o un'entità \"input_number.*\" per la durata del ritardo dinamico.",
+          "active_icon": "Icona mostrata quando la stanza è occupata (ad esempio, mdi:bed o mdi:motion-sensor).",
+          "idle_icon": "Icona mostrata quando la stanza è libera (ad esempio, mdi:letto-vuoto o mdi:sensore di movimento-spento)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Si prega di fornire un nome.",
+      "empty_sensors": "Seleziona almeno un sensore."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configura l'Assistente per l'occupazione",
+        "description": "Regola i sensori, la logica di valutazione, il tempo di attesa, l'assistente timer collegato o le icone personalizzate.",
+        "data": {
+          "sensors": "Sensori monitorati",
+          "logic": "Logica della valutazione",
+          "delay_off": "Durata ritardo spegnimento manuale",
+          "timer_entity": "Timer collegato o Helper durata (facoltativo)",
+          "active_icon": "Icona Occupato (opzionale)",
+          "idle_icon": "Icona Cancella/Inattivo (opzionale)",
+          "device_class": "Classe del dispositivo"
+        },
+        "data_description": {
+          "delay_off": "Mantieni la stanza contrassegnata come occupata per questo periodo dopo che tutti i sensori si sono spenti.",
+          "timer_entity": "Seleziona un'entità \"timer.*\" per avviare un conto alla rovescia visivo quando i sensori si cancellano o un'entità \"input_number.*\" per la durata del ritardo dinamico."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Seleziona almeno un sensore."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "OPPURE (occupato se QUALSIASI sensore è attivo)",
+        "and": "AND (occupato solo se TUTTI i sensori sono attivi)"
+      }
+    }
+  }
+}

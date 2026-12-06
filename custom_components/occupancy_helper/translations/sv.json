@@ -1,0 +1,71 @@
+{
+  "title": "Occupancy Helper",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Occupancy Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skapa Occupancy Helper",
+        "description": "Kombinera flera rörelse-, närvaro- eller kontaktsensorer till en enhetlig beläggningsenhet med konfigurerbar logik, hålltid, länkad timerenhet och dynamiska tillståndsikoner.",
+        "data": {
+          "name": "Namn",
+          "sensors": "Övervakade sensorer",
+          "logic": "Utvärderingslogik",
+          "delay_off": "Manuell fördröjning av varaktighet",
+          "timer_entity": "Länkad timer eller varaktighetshjälp (valfritt)",
+          "active_icon": "Occupied-ikon (valfritt)",
+          "idle_icon": "Rensa/Idle-ikon (valfritt)",
+          "device_class": "Enhetsklass"
+        },
+        "data_description": {
+          "sensors": "Välj binära sensorer (närvaro, rörelse, dörrkontakt) eller booleska hjälpare.",
+          "delay_off": "Håll rummet markerat som upptaget under denna tid efter att alla sensorer har stängts av.",
+          "timer_entity": "Valfri länkad hjälpare: Välj en \"timer.*\"-entitet för att starta en visuell nedräkning när sensorerna rensas (rummet stängs av när timern slutar), eller en \"input_number.*\"-entitet för dynamisk fördröjning.",
+          "active_icon": "Ikon som visas när rummet är upptaget (t.ex. mdi:säng eller mdi:rörelsesensor).",
+          "idle_icon": "Ikon som visas när rummet är fritt (t.ex. mdi:säng-tom eller mdi:rörelsesensor-av)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Ange ett namn.",
+      "empty_sensors": "Välj minst en sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurera Occupancy Helper",
+        "description": "Justera sensorer, utvärderingslogik, hålltid, länkad timerhjälp eller anpassade ikoner.",
+        "data": {
+          "sensors": "Övervakade sensorer",
+          "logic": "Utvärderingslogik",
+          "delay_off": "Manuell fördröjning av varaktighet",
+          "timer_entity": "Länkad timer eller varaktighetshjälp (valfritt)",
+          "active_icon": "Occupied-ikon (valfritt)",
+          "idle_icon": "Rensa/Idle-ikon (valfritt)",
+          "device_class": "Enhetsklass"
+        },
+        "data_description": {
+          "delay_off": "Håll rummet markerat som upptaget under denna tid efter att alla sensorer har stängts av.",
+          "timer_entity": "Välj en 'timer.*'-enhet för att starta en visuell nedräkning när sensorerna rensas, eller en 'input_number.*'-enhet för dynamisk fördröjningstid."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Välj minst en sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "ELLER (upptagen om NÅGON sensor är aktiv)",
+        "and": "OCH (endast upptagen om ALLA sensorer är aktiva)"
+      }
+    }
+  }
+}

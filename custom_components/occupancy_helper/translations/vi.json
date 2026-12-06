@@ -1,0 +1,71 @@
+{
+  "title": "Người trợ giúp chiếm chỗ",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Người trợ giúp chiếm chỗ"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tạo người trợ giúp chiếm chỗ",
+        "description": "Kết hợp nhiều cảm biến chuyển động, hiện diện hoặc tiếp xúc thành một thực thể chiếm chỗ thống nhất với logic có thể định cấu hình, thời gian giữ, thực thể hẹn giờ được liên kết và các biểu tượng trạng thái động.",
+        "data": {
+          "name": "Tên",
+          "sensors": "Cảm biến được giám sát",
+          "logic": "Logic đánh giá",
+          "delay_off": "Thời lượng tắt trễ thủ công",
+          "timer_entity": "Trình trợ giúp thời gian hoặc thời lượng được liên kết (tùy chọn)",
+          "active_icon": "Biểu tượng bị chiếm đóng (tùy chọn)",
+          "idle_icon": "Biểu tượng Xóa / Không hoạt động (tùy chọn)",
+          "device_class": "Lớp thiết bị"
+        },
+        "data_description": {
+          "sensors": "Chọn cảm biến nhị phân (sự hiện diện, chuyển động, tiếp xúc với cửa) hoặc trợ giúp boolean.",
+          "delay_off": "Đánh dấu phòng là có người trong thời gian này sau khi tất cả các cảm biến đã tắt.",
+          "timer_entity": "Trình trợ giúp được liên kết tùy chọn: Chọn thực thể 'timer.*' để bắt đầu đếm ngược trực quan khi cảm biến xóa (phòng tắt khi hẹn giờ kết thúc) hoặc thực thể 'input_number.*' cho thời lượng trễ động.",
+          "active_icon": "Biểu tượng hiển thị khi có phòng (ví dụ: mdi:bed hoặc mdi:motion-sensor).",
+          "idle_icon": "Biểu tượng hiển thị khi phòng trống (ví dụ: mdi:bed-empty hoặc mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vui lòng cung cấp tên.",
+      "empty_sensors": "Vui lòng chọn ít nhất một cảm biến."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Định cấu hình Trình trợ giúp chiếm dụng",
+        "description": "Điều chỉnh cảm biến, logic đánh giá, thời gian giữ, trình trợ giúp hẹn giờ được liên kết hoặc biểu tượng tùy chỉnh.",
+        "data": {
+          "sensors": "Cảm biến được giám sát",
+          "logic": "Logic đánh giá",
+          "delay_off": "Thời lượng tắt trễ thủ công",
+          "timer_entity": "Trình trợ giúp thời gian hoặc thời lượng được liên kết (tùy chọn)",
+          "active_icon": "Biểu tượng bị chiếm đóng (tùy chọn)",
+          "idle_icon": "Biểu tượng Xóa / Không hoạt động (tùy chọn)",
+          "device_class": "Lớp thiết bị"
+        },
+        "data_description": {
+          "delay_off": "Đánh dấu phòng là có người trong thời gian này sau khi tất cả các cảm biến đã tắt.",
+          "timer_entity": "Chọn thực thể 'timer.*' để bắt đầu đếm ngược trực quan khi cảm biến xóa hoặc thực thể 'input_number.*' để biết thời lượng trễ động."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Vui lòng chọn ít nhất một cảm biến."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "HOẶC (Chiếm nếu BẤT KỲ cảm biến nào đang hoạt động)",
+        "and": "VÀ (Chỉ chiếm nếu TẤT CẢ cảm biến đang hoạt động)"
+      }
+    }
+  }
+}

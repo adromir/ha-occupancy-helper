@@ -1,0 +1,71 @@
+{
+  "title": "Noslodzes palīgs",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Noslodzes palīgs"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Izveidojiet noslogojumu palīgu",
+        "description": "Apvienojiet vairākus kustības, klātbūtnes vai kontakta sensorus vienotā aizņemtības vienībā ar konfigurējamu loģiku, aizturēšanas laiku, saistītā taimera entītiju un dinamiskā stāvokļa ikonām.",
+        "data": {
+          "name": "Vārds",
+          "sensors": "Uzraudzīti sensori",
+          "logic": "Novērtēšanas loģika",
+          "delay_off": "Manuālās aizkaves izslēgšanas ilgums",
+          "timer_entity": "Saistītais taimeris vai ilguma palīgs (pēc izvēles)",
+          "active_icon": "Aizņemtā ikona (neobligāti)",
+          "idle_icon": "Notīrīt/dīkstāves ikona (neobligāti)",
+          "device_class": "Ierīces klase"
+        },
+        "data_description": {
+          "sensors": "Atlasiet bināros sensorus (klātbūtnes, kustības, durvju kontaktu) vai Būla palīgierīces.",
+          "delay_off": "Saglabājiet telpu atzīmētu kā aizņemtu tik ilgi, kad visi sensori ir izslēgti.",
+          "timer_entity": "Izvēles saistītais palīgs: atlasiet entītiju “taimers.*”, lai sāktu vizuālu atpakaļskaitīšanu, kad sensori ir notīrīti (telpa izslēdzas, kad taimeris beidzas), vai entītiju “input_number.*”, lai iegūtu dinamiskas aizkaves ilgumu.",
+          "active_icon": "Ikona, kas tiek rādīta, kad telpa ir aizņemta (piemēram, mdi:gulta vai mdi:kustības sensors).",
+          "idle_icon": "Ikona tiek rādīta, kad telpa ir brīva (piem., mdi:bed-empty vai mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Lūdzu, norādiet vārdu.",
+      "empty_sensors": "Lūdzu, atlasiet vismaz vienu sensoru."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurējiet aizņemtības palīgu",
+        "description": "Pielāgojiet sensorus, novērtēšanas loģiku, aizturēšanas laiku, saistīto taimera palīgu vai pielāgotas ikonas.",
+        "data": {
+          "sensors": "Uzraudzīti sensori",
+          "logic": "Novērtēšanas loģika",
+          "delay_off": "Manuālās aizkaves izslēgšanas ilgums",
+          "timer_entity": "Saistītais taimeris vai ilguma palīgs (pēc izvēles)",
+          "active_icon": "Aizņemtā ikona (neobligāti)",
+          "idle_icon": "Notīrīt/dīkstāves ikona (neobligāti)",
+          "device_class": "Ierīces klase"
+        },
+        "data_description": {
+          "delay_off": "Saglabājiet telpu atzīmētu kā aizņemtu tik ilgi, kad visi sensori ir izslēgti.",
+          "timer_entity": "Atlasiet entītiju “taimers.*”, lai sāktu vizuālu atpakaļskaitīšanu, kad sensori ir notīrīti, vai entītiju “input_number.*”, lai iegūtu dinamiskas aizkaves ilgumu."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Lūdzu, atlasiet vismaz vienu sensoru."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "VAI (aizņemts, ja ir aktīvs JEBKURS sensors)",
+        "and": "UN (aizņemts tikai tad, ja VISI sensori ir aktīvi)"
+      }
+    }
+  }
+}

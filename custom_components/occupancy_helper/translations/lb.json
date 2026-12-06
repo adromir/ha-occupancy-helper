@@ -1,0 +1,71 @@
+{
+  "title": "Besetzung Helper",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Besetzung Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Erstellt Occupancy Helper",
+        "description": "Kombinéiert verschidde Bewegungs-, Präsenz- oder Kontaktsensoren an eng vereenegt Besetzungsentitéit mat konfiguréierbarer Logik, Haltzäit, verlinkt Timer-Entitéit, an dynamesche Staatsikonen.",
+        "data": {
+          "name": "Numm",
+          "sensors": "Iwwerwaacht Sensoren",
+          "logic": "Evaluatioun Logik",
+          "delay_off": "Manuell Verzögerung Off Dauer",
+          "timer_entity": "Linked Timer oder Dauer Helper (optional)",
+          "active_icon": "Besetzt Ikon (optional)",
+          "idle_icon": "Kloer / Idle Ikon (optional)",
+          "device_class": "Apparat Klass"
+        },
+        "data_description": {
+          "sensors": "Wielt binär Sensoren (Präsenz, Bewegung, Dierkontakt) oder boolesch Helfer.",
+          "delay_off": "Halt de Raum markéiert als besat fir dës Dauer nodeems all Sensoren ausgeschalt sinn.",
+          "timer_entity": "Optional verlinkt Helper: Wielt eng 'Timer.*' Entitéit fir e visuellen Countdown ze starten wann d'Sensoren klären (Raum schalt aus wann den Timer fäerdeg ass), oder eng 'input_number.*' Entitéit fir dynamesch Verzögerungsdauer.",
+          "active_icon": "Ikon gewisen wann de Raum besat ass (zB mdi: Bett oder mdi: Bewegungssensor).",
+          "idle_icon": "Ikon ugewisen wann de Raum kloer ass (z.B. mdi: Bett-eidel oder mdi: Bewegungssensor-Off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Gitt weg en Numm.",
+      "empty_sensors": "Wielt w.e.g. op d'mannst ee Sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configuréieren Occupancy Helper",
+        "description": "Upasst Sensoren, Evaluatiounslogik, Haltzäit, verlinkt Timerhëllef oder personaliséiert Ikonen.",
+        "data": {
+          "sensors": "Iwwerwaacht Sensoren",
+          "logic": "Evaluatioun Logik",
+          "delay_off": "Manuell Verzögerung Off Dauer",
+          "timer_entity": "Linked Timer oder Dauer Helper (optional)",
+          "active_icon": "Besetzt Ikon (optional)",
+          "idle_icon": "Kloer / Idle Ikon (optional)",
+          "device_class": "Apparat Klass"
+        },
+        "data_description": {
+          "delay_off": "Halt de Raum markéiert als besat fir dës Dauer nodeems all Sensoren ausgeschalt sinn.",
+          "timer_entity": "Wielt eng 'Timer.*' Entitéit fir e visuellen Countdown ze starten wann d'Sensoren läschen, oder eng 'input_number.*' Entitéit fir dynamesch Verzögerungsdauer."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Wielt w.e.g. op d'mannst ee Sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "ODER (Besat wann ALL Sensor aktiv ass)",
+        "and": "AN (Nëmme besat wann ALL Sensoren aktiv sinn)"
+      }
+    }
+  }
+}

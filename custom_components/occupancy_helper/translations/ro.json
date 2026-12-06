@@ -1,0 +1,71 @@
+{
+  "title": "Ajutor de ocupare",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Ajutor de ocupare"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Creați asistent de ocupare",
+        "description": "Combinați mai mulți senzori de mișcare, prezență sau contact într-o entitate de ocupare unificată cu logica configurabilă, timp de reținere, entitate cronometru conectată și pictograme de stare dinamică.",
+        "data": {
+          "name": "Nume",
+          "sensors": "Senzori monitorizați",
+          "logic": "Logica de evaluare",
+          "delay_off": "Durata oprire manuală",
+          "timer_entity": "Temporizator conectat sau Duration Helper (opțional)",
+          "active_icon": "Pictograma ocupat (opțional)",
+          "idle_icon": "Pictograma Ștergere/Inactiv (opțional)",
+          "device_class": "Clasa dispozitivului"
+        },
+        "data_description": {
+          "sensors": "Selectați senzori binari (prezență, mișcare, contact la ușă) sau ajutoare booleene.",
+          "delay_off": "Păstrați camera marcată ca ocupată pentru această perioadă după ce toți senzorii s-au oprit.",
+          "timer_entity": "Asistent conectat opțional: selectați o entitate „cronometru.*” pentru a începe o numărătoare inversă vizuală când senzorii se eliberează (camera se oprește când cronometrul se termină) sau o entitate „număr_intrare.*” pentru durata de întârziere dinamică.",
+          "active_icon": "Pictogramă afișată când camera este ocupată (de exemplu, mdi:bed sau mdi:sensor de mișcare).",
+          "idle_icon": "Pictogramă afișată când camera este liberă (de exemplu, mdi:bed-empty sau mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vă rugăm să furnizați un nume.",
+      "empty_sensors": "Vă rugăm să selectați cel puțin un senzor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurați Asistentul de ocupare",
+        "description": "Reglați senzorii, logica de evaluare, timpul de reținere, ajutorul cronometrului conectat sau pictogramele personalizate.",
+        "data": {
+          "sensors": "Senzori monitorizați",
+          "logic": "Logica de evaluare",
+          "delay_off": "Durata oprire manuală",
+          "timer_entity": "Temporizator conectat sau Duration Helper (opțional)",
+          "active_icon": "Pictograma ocupat (opțional)",
+          "idle_icon": "Pictograma Ștergere/Inactiv (opțional)",
+          "device_class": "Clasa dispozitivului"
+        },
+        "data_description": {
+          "delay_off": "Păstrați camera marcată ca ocupată pentru această perioadă după ce toți senzorii s-au oprit.",
+          "timer_entity": "Selectați o entitate „cronometru.*” pentru a începe o numărătoare inversă vizuală când senzorii se eliberează sau o entitate „număr_intrare.*” pentru durata de întârziere dinamică."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Vă rugăm să selectați cel puțin un senzor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "SAU (ocupat dacă ORICE senzor este activ)",
+        "and": "ȘI (ocupat numai dacă TOȚI senzorii sunt activi)"
+      }
+    }
+  }
+}

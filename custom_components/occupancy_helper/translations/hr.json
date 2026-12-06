@@ -1,0 +1,71 @@
+{
+  "title": "Pomoćnik pri zapošljavanju",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Pomoćnik pri zapošljavanju"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stvorite Occupancy Helper",
+        "description": "Kombinirajte višestruke senzore pokreta, prisutnosti ili kontakta u jedinstveni entitet zauzetosti s konfigurabilnom logikom, vremenom čekanja, povezanim entitetom mjerača vremena i ikonama dinamičkog stanja.",
+        "data": {
+          "name": "Ime",
+          "sensors": "Praćeni senzori",
+          "logic": "Logika evaluacije",
+          "delay_off": "Ručno trajanje odgode isključenja",
+          "timer_entity": "Povezani mjerač vremena ili pomoćnik trajanja (izborno)",
+          "active_icon": "Ikona zauzetosti (izborno)",
+          "idle_icon": "Ikona za brisanje/neaktivnost (neobavezno)",
+          "device_class": "Klasa uređaja"
+        },
+        "data_description": {
+          "sensors": "Odaberite binarne senzore (prisutnost, kretanje, kontakt vrata) ili Booleove pomoćnike.",
+          "delay_off": "Držite sobu označenu kao zauzetu ovo vrijeme nakon što se svi senzori isključe.",
+          "timer_entity": "Dodatni povezani pomoćnik: odaberite entitet 'timer.*' za početak vizualnog odbrojavanja kada se senzori očiste (soba se isključuje kada tajmer završi) ili entitet 'input_number.*' za dinamičko trajanje odgode.",
+          "active_icon": "Ikona koja se prikazuje kada je soba zauzeta (npr. mdi:krevet ili mdi:senzor pokreta).",
+          "idle_icon": "Ikona koja se prikazuje kada je soba prazna (npr. mdi:bed-empty ili mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Navedite ime.",
+      "empty_sensors": "Odaberite barem jedan senzor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurirajte Occupancy Helper",
+        "description": "Podešavanje senzora, logike procjene, vremena zadržavanja, povezanog mjerača vremena ili prilagođenih ikona.",
+        "data": {
+          "sensors": "Praćeni senzori",
+          "logic": "Logika evaluacije",
+          "delay_off": "Ručno trajanje odgode isključenja",
+          "timer_entity": "Povezani mjerač vremena ili pomoćnik trajanja (izborno)",
+          "active_icon": "Ikona zauzetosti (izborno)",
+          "idle_icon": "Ikona za brisanje/neaktivnost (neobavezno)",
+          "device_class": "Klasa uređaja"
+        },
+        "data_description": {
+          "delay_off": "Držite sobu označenu kao zauzetu ovo vrijeme nakon što se svi senzori isključe.",
+          "timer_entity": "Odaberite entitet 'timer.*' za početak vizualnog odbrojavanja kada se senzori očiste ili entitet 'input_number.*' za dinamičko trajanje odgode."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Odaberite barem jedan senzor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "ILI (Zauzeto ako je BILO koji senzor aktivan)",
+        "and": "I (Zauzeto samo ako su SVI senzori aktivni)"
+      }
+    }
+  }
+}

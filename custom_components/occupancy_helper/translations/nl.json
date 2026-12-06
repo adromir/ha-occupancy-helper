@@ -1,0 +1,71 @@
+{
+  "title": "Bezettingshulp",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Bezettingshulp"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bezettingshulp maken",
+        "description": "Combineer meerdere bewegings-, aanwezigheids- of contactsensoren tot een uniforme bezettingsentiteit met configureerbare logica, wachttijd, gekoppelde timerentiteit en dynamische statuspictogrammen.",
+        "data": {
+          "name": "Naam",
+          "sensors": "Bewaakte sensoren",
+          "logic": "Evaluatielogica",
+          "delay_off": "Handmatige vertragingstijd uit",
+          "timer_entity": "Gekoppelde timer of duurhulp (optioneel)",
+          "active_icon": "Bezet-pictogram (optioneel)",
+          "idle_icon": "Pictogram Wissen/Inactief (optioneel)",
+          "device_class": "Apparaatklasse"
+        },
+        "data_description": {
+          "sensors": "Selecteer binaire sensoren (aanwezigheid, beweging, deurcontact) of Booleaanse helpers.",
+          "delay_off": "Houd de kamer gedurende deze tijd gemarkeerd als bezet, nadat alle sensoren zijn uitgeschakeld.",
+          "timer_entity": "Optionele gekoppelde helper: Selecteer een 'timer.*'-entiteit om een ​​visuele aftelling te starten wanneer de sensoren leeg zijn (de kamer wordt uitgeschakeld wanneer de timer afloopt), of een 'input_number.*'-entiteit voor de dynamische vertragingsduur.",
+          "active_icon": "Pictogram dat wordt weergegeven als de kamer bezet is (bijvoorbeeld mdi:bed of mdi:bewegingssensor).",
+          "idle_icon": "Pictogram dat wordt weergegeven wanneer de kamer vrij is (bijvoorbeeld mdi:bed-leeg of mdi:bewegingssensor-uit)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Geef een naam op.",
+      "empty_sensors": "Selecteer minimaal één sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bezettingshulp configureren",
+        "description": "Pas sensoren, evaluatielogica, wachttijd, gekoppelde timerhulp of aangepaste pictogrammen aan.",
+        "data": {
+          "sensors": "Bewaakte sensoren",
+          "logic": "Evaluatielogica",
+          "delay_off": "Handmatige vertragingstijd uit",
+          "timer_entity": "Gekoppelde timer of duurhulp (optioneel)",
+          "active_icon": "Bezet-pictogram (optioneel)",
+          "idle_icon": "Pictogram Wissen/Inactief (optioneel)",
+          "device_class": "Apparaatklasse"
+        },
+        "data_description": {
+          "delay_off": "Houd de kamer gedurende deze tijd gemarkeerd als bezet, nadat alle sensoren zijn uitgeschakeld.",
+          "timer_entity": "Selecteer een 'timer.*'-entiteit om een ​​visueel aftellen te starten wanneer sensoren vrijkomen, of een 'input_number.*'-entiteit voor dynamische vertragingsduur."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Selecteer minimaal één sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "OF (Bezet als ELKE sensor actief is)",
+        "and": "EN (alleen bezet als ALLE sensoren actief zijn)"
+      }
+    }
+  }
+}

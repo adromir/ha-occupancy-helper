@@ -1,0 +1,71 @@
+{
+  "title": "Hõivamise abistaja",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Hõivamise abistaja"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Loo hõivatuse abistaja",
+        "description": "Kombineerige mitu liikumis-, kohaloleku- või kontaktandurit ühtseks hõivatuse olemiks konfigureeritava loogika, ooteaja, lingitud taimeri olemi ja dünaamiliste olekuikoonidega.",
+        "data": {
+          "name": "Nimi",
+          "sensors": "Jälgitavad andurid",
+          "logic": "Hindamisloogika",
+          "delay_off": "Käsitsi viivituse kestus",
+          "timer_entity": "Lingitud taimer või kestuse abimees (valikuline)",
+          "active_icon": "Hõivatud ikoon (valikuline)",
+          "idle_icon": "Tühjendamise / jõudeoleku ikoon (valikuline)",
+          "device_class": "Seadme klass"
+        },
+        "data_description": {
+          "sensors": "Valige binaarandurid (kohalolek, liikumine, uksekontakt) või tõeväärtuslikud abiandjad.",
+          "delay_off": "Pärast kõigi andurite väljalülitamist hoidke ruum selle aja jooksul asustatud.",
+          "timer_entity": "Valikuline lingitud abimees: valige olem „taimer.*”, et alustada visuaalset pöördloendust, kui andurid tühjeneb (ruum lülitub välja, kui taimer lõpeb), või olem „input_number.*” dünaamilise viivituse kestuse jaoks.",
+          "active_icon": "Ikoon, mis kuvatakse, kui ruum on hõivatud (nt mdi:voodi või mdi:liikumisandur).",
+          "idle_icon": "Ikoon, mis kuvatakse, kui ruum on vaba (nt mdi:voodi-tühi või mdi:liikumisandur-väljas)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Sisestage nimi.",
+      "empty_sensors": "Valige vähemalt üks andur."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hõivatuse abimehe konfigureerimine",
+        "description": "Reguleerige andureid, hindamisloogikat, ooteaega, lingitud taimeri abilist või kohandatud ikoone.",
+        "data": {
+          "sensors": "Jälgitavad andurid",
+          "logic": "Hindamisloogika",
+          "delay_off": "Käsitsi viivituse kestus",
+          "timer_entity": "Lingitud taimer või kestuse abimees (valikuline)",
+          "active_icon": "Hõivatud ikoon (valikuline)",
+          "idle_icon": "Tühjendamise / jõudeoleku ikoon (valikuline)",
+          "device_class": "Seadme klass"
+        },
+        "data_description": {
+          "delay_off": "Pärast kõigi andurite väljalülitamist hoidke ruum selle aja jooksul asustatud.",
+          "timer_entity": "Valige olem „taimer.*”, et alustada visuaalset pöördloendust, kui andurid tühjeneb, või olem „input_number.*” dünaamilise viivituse kestuse jaoks."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Valige vähemalt üks andur."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "VÕI (hõivatud, kui ÜKSKI andur on aktiivne)",
+        "and": "JA (hõivatud ainult siis, kui KÕIK andurid on aktiivsed)"
+      }
+    }
+  }
+}

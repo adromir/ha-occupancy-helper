@@ -1,0 +1,71 @@
+{
+  "title": "Pomocnik ds. obłożenia",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Pomocnik ds. obłożenia"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Utwórz pomocnika ds. obłożenia",
+        "description": "Połącz wiele czujników ruchu, obecności lub kontaktowych w ujednoliconą jednostkę obecności z konfigurowalną logiką, czasem wstrzymania, połączonym obiektem czasowym i dynamicznymi ikonami stanu.",
+        "data": {
+          "name": "Imię",
+          "sensors": "Monitorowane czujniki",
+          "logic": "Logika oceny",
+          "delay_off": "Ręczny czas opóźnienia wyłączenia",
+          "timer_entity": "Połączony pomocnik licznika czasu lub czasu trwania (opcjonalnie)",
+          "active_icon": "Ikona zajętości (opcjonalnie)",
+          "idle_icon": "Ikona czyszczenia / bezczynności (opcjonalnie)",
+          "device_class": "Klasa urządzenia"
+        },
+        "data_description": {
+          "sensors": "Wybierz czujniki binarne (obecność, ruch, styk drzwiowy) lub pomocników logicznych.",
+          "delay_off": "Pozostaw pokój oznaczony jako zajęty przez ten czas po wyłączeniu wszystkich czujników.",
+          "timer_entity": "Opcjonalnie połączony pomocnik: wybierz element „timer.*”, aby rozpocząć wizualne odliczanie, gdy czujniki zostaną wyłączone (pomieszczenie wyłączy się po zakończeniu timera), lub element „input_number.*”, aby określić czas trwania dynamicznego opóźnienia.",
+          "active_icon": "Ikona wyświetlana, gdy pokój jest zajęty (np. mdi:bed lub mdi:motion-sensor).",
+          "idle_icon": "Ikona wyświetlana, gdy w pomieszczeniu jest pusto (np. mdi:bed-empty lub mdi:motion-sensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Proszę podać nazwę.",
+      "empty_sensors": "Proszę wybrać co najmniej jeden czujnik."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Skonfiguruj Asystenta Obłożenia",
+        "description": "Dostosuj czujniki, logikę oceny, czas wstrzymania, połączony pomocnik timera lub niestandardowe ikony.",
+        "data": {
+          "sensors": "Monitorowane czujniki",
+          "logic": "Logika oceny",
+          "delay_off": "Ręczny czas opóźnienia wyłączenia",
+          "timer_entity": "Połączony pomocnik licznika czasu lub czasu trwania (opcjonalnie)",
+          "active_icon": "Ikona zajętości (opcjonalnie)",
+          "idle_icon": "Ikona czyszczenia / bezczynności (opcjonalnie)",
+          "device_class": "Klasa urządzenia"
+        },
+        "data_description": {
+          "delay_off": "Pozostaw pokój oznaczony jako zajęty przez ten czas po wyłączeniu wszystkich czujników.",
+          "timer_entity": "Wybierz element „timer.*”, aby rozpocząć wizualne odliczanie po wyczyszczeniu czujników, lub element „input_number.*”, aby określić czas trwania dynamicznego opóźnienia."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Proszę wybrać co najmniej jeden czujnik."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "LUB (zajęty, jeśli DOWOLNY czujnik jest aktywny)",
+        "and": "ORAZ (Zajęte tylko wtedy, gdy WSZYSTKIE czujniki są aktywne)"
+      }
+    }
+  }
+}

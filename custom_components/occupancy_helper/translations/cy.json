@@ -1,0 +1,71 @@
+{
+  "title": "Cynorthwyydd Deiliadaeth",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Cynorthwyydd Deiliadaeth"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cynorthwyydd Creu Meddiannaeth",
+        "description": "Cyfuno synwyryddion mudiant, presenoldeb, neu gyswllt lluosog yn endid deiliadaeth unedig gyda rhesymeg ffurfweddadwy, amser dal, endid amserydd cysylltiedig, ac eiconau cyflwr deinamig.",
+        "data": {
+          "name": "Enw",
+          "sensors": "Synwyryddion wedi'u Monitro",
+          "logic": "Rhesymeg Gwerthuso",
+          "delay_off": "Oedi â Llaw Oddi Ar Hyd",
+          "timer_entity": "Amserydd Cysylltiedig neu Gynorthwyydd Hyd (dewisol)",
+          "active_icon": "Eicon meddiannu (dewisol)",
+          "idle_icon": "Eicon Clir / Segur (dewisol)",
+          "device_class": "Dosbarth Dyfais"
+        },
+        "data_description": {
+          "sensors": "Dewiswch synwyryddion deuaidd (presenoldeb, mudiant, cyswllt drws) neu gynorthwywyr boolean.",
+          "delay_off": "Cadwch yr ystafell sydd wedi'i nodi fel un sydd wedi'i defnyddio am y cyfnod hwn ar ôl i'r holl synwyryddion ddiffodd.",
+          "timer_entity": "Cynorthwyydd cysylltiedig dewisol: Dewiswch endid 'amserydd.*' i ddechrau cyfrif gweledol pan fydd y synwyryddion yn clirio (ystafell yn diffodd pan fydd yr amserydd yn gorffen), neu endid 'input_number.*' ar gyfer cyfnod oedi deinamig.",
+          "active_icon": "Eicon a ddangosir pan fydd yr ystafell yn cael ei defnyddio (e.e., mdi: gwely neu mdi:synhwyrydd symud).",
+          "idle_icon": "Eicon wedi’i ddangos pan fo’r ystafell yn glir (e.e., mdi:gwag y gwely neu mdi:synhwyrydd symud-i ffwrdd)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Rhowch enw.",
+      "empty_sensors": "Dewiswch o leiaf un synhwyrydd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ffurfweddu Cynorthwyydd Meddiannaeth",
+        "description": "Addasu synwyryddion, rhesymeg gwerthuso, dal amser, cynorthwyydd amserydd cysylltiedig, neu eiconau personol.",
+        "data": {
+          "sensors": "Synwyryddion wedi'u Monitro",
+          "logic": "Rhesymeg Gwerthuso",
+          "delay_off": "Oedi â Llaw Oddi Ar Hyd",
+          "timer_entity": "Amserydd Cysylltiedig neu Gynorthwyydd Hyd (dewisol)",
+          "active_icon": "Eicon meddiannu (dewisol)",
+          "idle_icon": "Eicon Clir / Segur (dewisol)",
+          "device_class": "Dosbarth Dyfais"
+        },
+        "data_description": {
+          "delay_off": "Cadwch yr ystafell sydd wedi'i nodi fel un sydd wedi'i defnyddio am y cyfnod hwn ar ôl i'r holl synwyryddion ddiffodd.",
+          "timer_entity": "Dewiswch endid 'amserydd.*' i ddechrau cyfrif gweledol pan fydd synwyryddion yn clirio, neu endid 'mewnbwn_rhif.*' ar gyfer cyfnod oedi deinamig."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Dewiswch o leiaf un synhwyrydd."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "NEU (Wedi'i feddiannu os oes UNRHYW synhwyrydd yn weithredol)",
+        "and": "A (Dim ond yn cael ei feddiannu os yw POB synhwyrydd yn weithredol)"
+      }
+    }
+  }
+}

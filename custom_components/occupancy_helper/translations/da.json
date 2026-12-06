@@ -1,0 +1,71 @@
+{
+  "title": "Belægningshjælper",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Belægningshjælper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opret Occupancy Helper",
+        "description": "Kombiner flere bevægelses-, tilstedeværelses- eller kontaktsensorer til en samlet belægningsenhed med konfigurerbar logik, holdetid, forbundet timerenhed og dynamiske tilstandsikoner.",
+        "data": {
+          "name": "Navn",
+          "sensors": "Overvågede sensorer",
+          "logic": "Evalueringslogik",
+          "delay_off": "Manuel forsinkelse fra varighed",
+          "timer_entity": "Linket timer eller varighedshjælper (valgfrit)",
+          "active_icon": "Optaget ikon (valgfrit)",
+          "idle_icon": "Ryd/tomgangsikon (valgfrit)",
+          "device_class": "Enhedsklasse"
+        },
+        "data_description": {
+          "sensors": "Vælg binære sensorer (tilstedeværelse, bevægelse, dørkontakt) eller boolske hjælpere.",
+          "delay_off": "Hold rummet markeret som optaget i denne varighed, efter at alle sensorer er slukket.",
+          "timer_entity": "Valgfri linket hjælper: Vælg en 'timer.*'-entitet for at starte en visuel nedtælling, når sensorer rydder (rummet slukkes, når timeren slutter), eller en 'input_number.*'-enhed for dynamisk forsinkelsesvarighed.",
+          "active_icon": "Ikon vises, når rummet er optaget (f.eks. mdi:seng eller mdi:bevægelsessensor).",
+          "idle_icon": "Ikon vises, når rummet er tomt (f.eks. mdi:seng-tom eller mdi:bevægelsessensor-off)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Angiv venligst et navn.",
+      "empty_sensors": "Vælg venligst mindst én sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurer Occupancy Helper",
+        "description": "Juster sensorer, evalueringslogik, holdetid, linket timerhjælper eller brugerdefinerede ikoner.",
+        "data": {
+          "sensors": "Overvågede sensorer",
+          "logic": "Evalueringslogik",
+          "delay_off": "Manuel forsinkelse fra varighed",
+          "timer_entity": "Linket timer eller varighedshjælper (valgfrit)",
+          "active_icon": "Optaget ikon (valgfrit)",
+          "idle_icon": "Ryd/tomgangsikon (valgfrit)",
+          "device_class": "Enhedsklasse"
+        },
+        "data_description": {
+          "delay_off": "Hold rummet markeret som optaget i denne varighed, efter at alle sensorer er slukket.",
+          "timer_entity": "Vælg en 'timer.*'-entitet for at starte en visuel nedtælling, når sensorerne rydder, eller en 'input_number.*'-enhed for dynamisk forsinkelsesvarighed."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Vælg venligst mindst én sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "ELLER (Optaget, hvis NOGEN sensor er aktiv)",
+        "and": "OG (kun optaget, hvis ALLE sensorer er aktive)"
+      }
+    }
+  }
+}

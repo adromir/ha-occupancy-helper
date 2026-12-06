@@ -1,0 +1,71 @@
+{
+  "title": "Besettingshelper",
+  "entity": {
+    "binary_sensor": {
+      "occupancy_helper": {
+        "name": "Besettingshelper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meitsje besettingshelper",
+        "description": "Kombinearje meardere bewegings-, oanwêzigens- of kontaktsensors yn in unifoarme besettingsentiteit mei ynstelbere logika, hâldtiid, keppele timer-entiteit en dynamyske steatsbyldkaikes.",
+        "data": {
+          "name": "Namme",
+          "sensors": "Monitored Sensors",
+          "logic": "Evaluaasje Logic",
+          "delay_off": "Manual Fertraging Off Duration",
+          "timer_entity": "Keppele timer of Duration Helper (opsjoneel)",
+          "active_icon": "Ikoan beset (opsjoneel)",
+          "idle_icon": "Wiskje / Idle-ikoan (opsjoneel)",
+          "device_class": "Apparaatklasse"
+        },
+        "data_description": {
+          "sensors": "Selektearje binêre sensoren (oanwêzigens, beweging, doarkontakt) as boolean helpers.",
+          "delay_off": "Hâld de keamer markearre as beset foar dizze doer nei't alle sensoren útskeakele binne.",
+          "timer_entity": "Opsjoneel keppele helper: Selektearje in 'timer.*'-entiteit om in fisuele countdown te begjinnen as sensors ferdwine (keamer wurdt útskeakele as de timer klear is), of in 'input_number.*'-entiteit foar dynamyske fertragingstiid.",
+          "active_icon": "Ikoan toand as de keamer beset is (bgl. mdi: bed of mdi: motion-sensor).",
+          "idle_icon": "Ikoan toand as de keamer dúdlik is (bgl. mdi: bed-leech of mdi: bewegingssensor-út)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Jou in namme op.",
+      "empty_sensors": "Selektearje asjebleaft op syn minst ien sensor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Besettingshelper ynstelle",
+        "description": "Pas sensors, evaluaasjelogika, hâldtiid, keppele timerhelper, as oanpaste ikoanen oan.",
+        "data": {
+          "sensors": "Monitored Sensors",
+          "logic": "Evaluaasje Logic",
+          "delay_off": "Manual Fertraging Off Duration",
+          "timer_entity": "Keppele timer of Duration Helper (opsjoneel)",
+          "active_icon": "Ikoan beset (opsjoneel)",
+          "idle_icon": "Wiskje / Idle-ikoan (opsjoneel)",
+          "device_class": "Apparaatklasse"
+        },
+        "data_description": {
+          "delay_off": "Hâld de keamer markearre as beset foar dizze doer nei't alle sensoren útskeakele binne.",
+          "timer_entity": "Selektearje in 'timer.*'-entiteit om in fisuele countdown te begjinnen as sensoren wiskje, of in 'input_number.*'-entiteit foar dynamyske fertragingsduur."
+        }
+      }
+    },
+    "error": {
+      "empty_sensors": "Selektearje asjebleaft op syn minst ien sensor."
+    }
+  },
+  "selector": {
+    "logic": {
+      "options": {
+        "or": "OF (Beset as ELKE sensor aktyf is)",
+        "and": "EN (allinich beset as ALLE sensors aktyf binne)"
+      }
+    }
+  }
+}
